@@ -72,6 +72,75 @@ The script:
 - trains separate decision tree classifiers for `pump`, `fans`, and `light`
 - prints the decision rules for each model
 
+
+---
+
+## 🔧 Components and Connections
+
+### Hardware Components
+- **Arduino Uno** → Central microcontroller  
+- **Sensors** → DHT22 (Temp/Humidity), Soil Moisture Sensor, LDR (Light)  
+- **Actuators** → Cooling Fan, Peltier Module, LED Strips  
+- **RTC Module** → Real‑time scheduling  
+- **Power Supply** → 12V 20A with MOSFETs for safe switching  
+
+---
+
+### Block Diagram (ASCII Representation)
+
+                +-------------------+
+                |   Sensors Layer   |
+                |-------------------|
+                | DHT22  | Soil     |
+                | LDR    | Moisture |
+                +-------------------+
+                         |
+                         v
+                +-------------------+
+                |   Arduino Uno     |
+                |-------------------|
+                | Data Processing   |
+                | Serial Comm       |
+                +-------------------+
+                         |
+         ----------------|----------------
+         |                               |
+         v                               v
++----------------+              +----------------+
+| Cooling Fan    |              | LED Strips     |
+| + Peltier (PWM)|              | (RTC Control)  |
++----------------+              +----------------+
+                         |
+                         v
+                +-------------------+
+                |   Power Supply    |
+                |  12V 20A + MOSFET |
+                +-------------------+
+
+---
+
+### Component Table
+
+| Component        | Function                                | Connection Pin (Arduino Uno) |
+|------------------|-----------------------------------------|------------------------------|
+| **DHT22 Sensor** | Measures temperature & humidity         | Digital Pin (e.g., D2)       |
+| **Soil Moisture**| Detects soil water content              | Analog Pin (e.g., A0)        |
+| **LDR Sensor**   | Monitors light intensity                | Analog Pin (e.g., A1)        |
+| **Cooling Fan**  | Controls airflow for temperature        | Digital PWM Pin (via MOSFET) |
+| **Peltier Module**| Provides active cooling/heating        | Digital PWM Pin (via MOSFET) |
+| **LED Strips**   | Photoperiod lighting (RTC controlled)   | Digital Pin (e.g., D6)       |
+| **RTC Module**   | Maintains accurate timing               | I2C Pins (SDA, SCL)          |
+| **Power Supply** | 12V 20A with MOSFETs for safe switching | External + MOSFET interface  |
+
+---
+
+### Data Flow
+- **Sensors → Arduino Uno** → Serial Communication → Python Logger  
+- **Python Scripts** → CSV Logging + AI Analytics → Predictive Actuation  
+- **Manual Override** → Dashboard interface for farmer control  
+
+---
+
 ## Notes
 
 - The model is trained on the existing data in `sensor_data.csv`; add more representative data if you want better behavior.
